@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cb8416b1cc860715b1ff042b90319c26e7eabdfb18ac78da763c9120d5100f32",
-      "source": {
-        "revision": "73b8dc6c4fec1eccf498086f6222b63b9f0a98da",
-        "path": "README.md",
-        "sha256": "1ea83a244791bc6097c0d351b72a075eff9e46fc986994acec9a63edb670722d",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Version one, page eight, Section Nine, Problem Nine dot Two, first sentence. This entry covers the existence part of the first question. Definition One dot One on page one specifies the Ramsey number.",
-        "prior_credit": "Khamseh and Safareh posed the first question and gave the interval from two to three. The Trureturing team proved existence and characterized the limit as the supremum of the shifted ratios. Determining the exact value remains a separate open question."
-      },
       "reading": {
         "en": {
           "statement": "Prove that the ratio $R(a)/a$ converges in $\\mathbb R$ as the positive integer $a$ tends to infinity. Show that its limit lies in $[2,3]$ and is given by\n$$\n\\lim_{a\\to\\infty}\\frac{R(a)}{a}\n=\\sup_{m\\in\\mathbb N,\\ m\\ge 2}\\frac{R(m-1)-1}{m}.\n$$\nThe subtractions in the numerator are taken in $\\mathbb N$ before coercion to $\\mathbb R$. Determining the exact value of the limit remains a separate open question.",
@@ -36,7 +23,44 @@
           "title": "三色平衡双星树拉姆齐数之比的收敛性",
           "value": "收敛性确立了三色平衡双星树拉姆齐数的渐近主系数。上确界公式以有限规模的拉姆齐阈值刻画该系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a = 1 时双星是四顶点路径，R(1) = 4。n < 2a+2 时无法注入。m = 2 对应 a = 1，第一项是 3/2。a = 0 的取值对 atTop 极限没有影响，m = 0 和 m = 1 都不在上确界指标内。闭区间纳入 2 和 3。",
+        "correspondence": {
+          "conclusion": "实数序列 R(a)/a 收敛。极限是 m 取所有不小于 2 的自然数时，先作自然数减法再作实数除法所得平移比值的上确界，并属于实闭区间 [2,3]。",
+          "correspondence": "Target 第 4 至 10 行以染色、一个遗漏色和注入下的三类必需边定义 forces。第 11 至 12 行以一个函数和逐点最小性确定正整数上的 R。第 13 至 15 行取平移比值的实数上确界，断言趋于该值并包含闭区间两端。Solution 用 HasCopy 的等价桥接，调用固定上游的 ramsey_le_iff_forces 和 ramsey_ratio_tendsto，并独立建立闭区间结论。 https://github.com/lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio/blob/73b8dc6c4fec1eccf498086f6222b63b9f0a98da/lean/targets/proposition/Target.lean#L3-L15 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L318-L339 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L648-L668",
+          "definitions": "第 1 节 Definition 1.1 对 t 种可用颜色定义少用一色的拉姆齐数。取 t = 3，令双星的两侧叶数同为正整数 a，取使每种完全图边染色均有一个共同避开某色的普通双星子图的最小宿主阶。冻结 README 第 18 行给出定义。 https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio/blob/73b8dc6c4fec1eccf498086f6222b63b9f0a98da/README.md#L18",
+          "hypotheses": "树的两侧叶数相同，且对每个正整数 a 定义 R(a)。宿主阶 n 取自然数。每条完全图边恰有一种颜色，三个颜色中的任意一些可以未使用。每个染色可以各自选取同一个遗漏色和一份副本。",
+          "reviewer": "site-review-NeL5ev1qV_Q4xUOrStftzN5cj6gLqlQI7pIP8moWHJQ",
+          "scope": "修订 1 覆盖 Problem 9.2 首问的存在性、原文给出的区间和 Trureturing 的上确界刻画。求精确数值仍是单独的开放问题。原文同题另问线性超额、四色以上与指定非平衡双星的情形。归功核对涉及预印本、冻结登记、固定上游证明、dossier、Blueprint 和 Library。 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Problems/khamseh-safareh-2026-problem-9-2-limit-existence.md https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.scribe.cs#L53-L78 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Library/EdgeLabeling/khamsehsafareh2026doublestars.md",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t − 1)-chromatic Ramsey number of double stars》arXiv:2612.18292v1，第 9 节 Problem 9.2 首句位于印刷页和 PDF 页第 8 页。作者询问三色平衡双星树拉姆齐比值的极限若存在时的值，并给出条件性的区间 [2,3]。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=8"
+        },
+        "dependencies": "Target 导入 Mathlib，使用完全图边标号、简单图补图、有限类型注入、自然数最小元、条件完备实数的上确界与滤子极限。固定证明使用可用叶集合判据、稠密补图剪枝、最大避免染色的克隆放大、叶数单调性以及模除余项趋零。 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L9-L13 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L176-L229 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L259-L355 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L574-L668",
+        "domains": "a 和 n 是自然数，原问题的 a ≥ 1。颜色集是三元素集，宿主顶点是 Fin n，顶点注入的定义域是两个中心与两侧各 a 个叶子的互不相交的和。上确界指标 m 为自然数且 m ≥ 2。两个比值在实数域计算，区间为实闭区间。",
+        "evidence": {
+          "audit_sha256": "f56b67ad52b5368922fd9feb1005b3c990242d8ee86bfc7e17037f6f86d92ac2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45319c944d0b8f03946e43fe855e9d2124fe23fd0e250a63895c873001b6998d"
+        },
+        "nonvacuity": "每个 n 都有常值边染色。每个 a ≥ 1 的 forcing 集合都包含 3a+2，故有最小元。上确界集合含 m = 2 的比值，并由 3 从上方有界。自然数上的 atTop 有任意晚的正整数尾部。",
+        "preparer": "site-publication-73b8dc6c4fec1eccf498086f6222b63b9f0a98da",
+        "reviewer": "site-review-NeL5ev1qV_Q4xUOrStftzN5cj6gLqlQI7pIP8moWHJQ",
+        "source_sha256": "1ea83a244791bc6097c0d351b72a075eff9e46fc986994acec9a63edb670722d",
+        "target_digest": "cb8416b1cc860715b1ff042b90319c26e7eabdfb18ac78da763c9120d5100f32"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Version one, page eight, Section Nine, Problem Nine dot Two, first sentence. This entry covers the existence part of the first question. Definition One dot One on page one specifies the Ramsey number.",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the first question and gave the interval from two to three. The Trureturing team proved existence and characterized the limit as the supremum of the shifted ratios. Determining the exact value remains a separate open question.",
+        "revision": "73b8dc6c4fec1eccf498086f6222b63b9f0a98da",
+        "sha256": "1ea83a244791bc6097c0d351b72a075eff9e46fc986994acec9a63edb670722d"
+      },
+      "state": "ready",
+      "target_digest": "cb8416b1cc860715b1ff042b90319c26e7eabdfb18ac78da763c9120d5100f32"
     }
   }
 }
