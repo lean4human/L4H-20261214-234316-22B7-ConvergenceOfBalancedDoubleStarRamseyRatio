@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "a = 1 时三类条件各给一条边，四个互异点上的指定边形成 P₄。宿主顶点数不足 2a+2 时不存在该注入。",
+      "clause": "balanced-double-star",
+      "conclusion": "和类型的不交性以及 f 的单射性给出 2a+2 个不同顶点。两组全称条件恰要求各叶与其中心相邻，中心也相邻，故这些指定边组成 D(a,a)。",
+      "definitions": "Bool 的 false 与 true 是中心。嵌套和类型的左右分支分别承载两个 Fin a。三类边为中心边和两组各 a 条的悬挂边。",
+      "dependencies": "依赖 Bool、Fin、和类型、单射及简单图邻接。Solution 第 8 至 48 行按端点类型拆分，中心边和悬挂边的逆向条件用对称性恢复。",
+      "hypotheses": "a 由整条命题的 1 ≤ a 限定。一个共同的 G 和一个注入 f 用于全部边条件。",
+      "nonvacuity": "任取 a ≥ 1，用 K_{2a+2} 的 2a+2 个点作注入，并把所有宿主边染成同一色，可用另一颜色作遗漏色。",
+      "quantifiers": "对每个正自然数 a，两个中心各有恰好 a 个指定叶子。两处 ∀ i : Fin a 分别遍历各自的叶集合。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 8 至 10 行。D(a,b) 的定义及顶点数来自预印本第 1 页，冻结题面在此取 b = a。 https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio/blob/73b8dc6c4fec1eccf498086f6222b63b9f0a98da/lean/targets/proposition/Target.lean#L6-L10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 或 1 时边域为空，仍有空染色。n ≥ 2 时例如可用恒定标签，未出现的颜色可作见证。",
+      "clause": "all-three-colorings",
+      "conclusion": "全称量化覆盖任意使用一色、两色或三色的合法边染色。固定 ramsey_le_iff_forces 也使用相同的全称标号类型。",
+      "definitions": "TopEdgeLabeling 对完全图的每条无向边赋一个标签。Fin 3 提供三个标签，与原文的 1、2、3 通过重命名对应。",
+      "dependencies": "依赖 SimpleGraph.TopEdgeLabeling 和 Fin。由较大宿主限制到较小宿主使用标号的 pullback。",
+      "hypotheses": "边标号是到颜色集的函数，值域可以是任意子集。原文说明 1 ≤ a，宿主阶按其最小阶定义取值。",
+      "nonvacuity": "n = 2 的唯一边可分别取三个颜色，三种染色都在量词内。每个 n 都能取常值标号。",
+      "quantifiers": "对每个自然数 n，forces 的首个量词遍历 Fin n 上全部取值于 Fin 3 的完全图边标号。χ 外层全称，后续见证依赖 χ。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 5 行。完全图边染色及颜色可未使用均见 Khamseh 与 Safareh 第 1 节。 https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L305-L325",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全常值染色下可以选择两个未使用标签中的任意一个。若副本的指定边用齐三色，任何 c 都会因某条必需边而失败。",
+      "clause": "common-omitted-color",
+      "conclusion": "给定 c 和注入，每条指定边避开 c 当且仅当其像在补图 G 中相邻。三个颜色中共同缺少一种与副本的边至多使用两色等价。",
+      "definitions": "χ.labelGraph c 只含标签为 c 的边。对两个互异顶点，其补图中的邻接当且仅当宿主边标签异于 c。",
+      "dependencies": "依赖 labelGraph 的邻接刻画、简单图补图和单射。上游 omit_adj 将补图邻接转为标签不等。",
+      "hypotheses": "f 是单射，源双星每条边的端点互异。宿主是完全图，每对不同点有唯一标签。",
+      "nonvacuity": "在 K₄ 的常值染色中取一条四顶点路径和任意未使用色，即得 a = 1 的见证。",
+      "quantifiers": "每个 χ 可各选 c ∈ Fin 3 和 f。c 的存在量词位于全部必需边条件之外，故同一个 c 适用于三类边。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 6 至 7 行。共同遗漏色来自预印本第 1 页的 colour-avoiding 定义。 https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L231-L235",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "叶与叶之间或叶与另一中心之间可以有额外边，即使这些边也避开 c，指定双星仍是普通副本。",
+      "clause": "ordinary-subgraph",
+      "conclusion": "Solution 正向从图包含取出三类邻接，反向检查两中心、中心与叶、叶与叶的组合。源图中的边全部落入三类条件及其反向，故得到图包含。",
+      "definitions": "普通副本可由注入 f 加上 (doubleStar a).map f ≤ G 表示。这一包含只要求双星原有边在宿主补图出现。",
+      "dependencies": "依赖 map_le_iff_le_comap 和图邻接的对称性。上游叶集合判据要求两集合各至少 a 个点、并集至少 2a，正好可挑出互斥的两组叶子。",
+      "hypotheses": "每条指定边避开同一颜色，宿主其余边的标签可任意。两组叶子与中心互异来自注入。",
+      "nonvacuity": "一色 K₄ 中遗漏另一色后，G 是 K₄。取其中三条路径边即可见证 D(1,1)，其余三条宿主边可保留。",
+      "quantifiers": "对每个指定中心和其叶索引，只要求对应的悬挂边。中心边另由 Target 第 8 行要求。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 9 至 10 行。预印本 Lemma 2.2 选择悬挂边构造副本，Library 明述允许额外边。 https://arxiv.org/pdf/2612.18292v1#page=2 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Library/EdgeLabeling/khamsehsafareh2026doublestars.md https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L176-L188",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "2a+1 个顶点无法容纳 2a+2 个不同顶点。对 a = 0，目标的最小阶前提没有要求，实施件为该处也给出了一个全函数值。",
+      "clause": "least-forcing-order",
+      "conclusion": "剪枝终止时最小度至少 a+1，且有顶点度至少 2a+1。该点及一个邻点在去除互为中心后满足两侧各至少 a、并集至少 2a 的叶判据。Nat.find 取最小阶，Solution 通过 ramsey_le_iff_forces 的双向及 HasCopy 桥接给出 IsLeast。所有满足目标的 R 在正整数上逐点唯一。",
+      "definitions": "IsLeast 参数为 forcing 阶的集合及 R a，含 R a 自身属于该集合和每个 forcing 阶 n 满足 R a ≤ n。",
+      "dependencies": "依赖 Nat.find、顶点注入的基数比较、边数与度和公式、叶判据和拉回染色。",
+      "hypotheses": "3a+2 的 forcing 性保证非空。在该阶，每条边属于三个遗漏色图中的两个，平均边数为 n(n−1)/3 > an。稠密图反复删除当前度数至多 a 的顶点，保持边数大于 a 乘顶点数。",
+      "nonvacuity": "a = 1 时，原文 Theorem 3.1 与 Lemma 2.1 的星树界给出 R(1) = 4。一般 a 的 forcing 集合含 3a+2，且限制染色说明从最小阶开始每个更大的阶均 forcing。",
+      "quantifiers": "外层存在同一个 R : ℕ → ℕ，对全体 a ≥ 1 要求逐点最小性。集合定义遍历全部自然宿主阶 n，其成员条件再遍历全部染色。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 11 至 12 行。最小阶定义归于预印本，固定上游以稠密补图证明三色情形的有限上界。Solution 的最小性证明是对冻结 forces 的接口转换。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L259-L339",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 是最早用于上确界的指标。a = 0 在 atTop 的正整数尾部之外。q = 1 的克隆界为等号。",
+      "clause": "real-convergence",
+      "conclusion": "对固定 m ≥ 2 及 n ≥ m，取 q = ⌊n/m⌋，由克隆不等式和单调性得 S(n) ≥ S(m)(1−(n mod m)/n)。余数有界，因而每个严格小于上确界的数最终小于 S(n)。S(n) 从 n = 2 起由该上确界上控，故逐项趋于 L。在 a ≥ 1 时，R(a)/a = S(a+1)(a+1)/a + 1/a。平移、乘积和加法极限定理给出相同极限。",
+      "definitions": "序列项先把 R a 与 a 转到 ℝ，再相除。nhds L 指定极限点。令 A(m) = R(m−1)−1，S(m) = A(m)/m，分子先在自然数中求得。",
+      "dependencies": "依赖 ramsey_clone、ramsey_mono、余数除以指标趋零、实数上确界和 tendsto_order。Solution 第 53 至 55 行直接调用 ramsey_ratio_tendsto。",
+      "hypotheses": "固定证明从 R(a)−1 阶的避免染色克隆每个顶点 q 次，得到 A(qm) ≥ qA(m)（m ≥ 2，q ≥ 1）。裁剪双星叶子给出 R 的单调性。",
+      "nonvacuity": "有限上界与 m = 2 的成员保证实上确界存在。a ≥ 1 的尾部非空，且实闭区间结论提供有限极限范围。",
+      "quantifiers": "a 沿自然数 atTop。对 L 的每个实邻域，存在自然数阈值，使其后所有序列项落入该邻域。a ≥ 1 是 atTop 最终条件。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 14 行。存在性回应原文首问的条件部分，证明来自 Trureturing 固定上游。 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L574-L668",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 纳入，m = 1 排除并避免读取 R(0)。上确界的定义允许它由集合中某项达到，也允许只由序列逼近。",
+      "clause": "shifted-supremum",
+      "conclusion": "叶集合判据说明避免染色中，在任一遗漏色图里度至少 2a+1 的顶点，其所有邻点度至多 a。若两色各有这种高点，则两色的低度集合互不相交，各至少 2a+1 个点，超过最大避免宿主阶 R(a)−1 ≤ 3a+1。故可选唯一的高点色染克隆类内边，若各色均无高点则任取一色，类间沿用底色。同类中心在可用的遗漏色图中的叶并集至多 2aq+q−2。异类中心的每侧叶数和叶并集分别至多为相应底图计数乘 q 再加 2q−2，底图至少一个条件失败，故至少一个 q(a+1)−1 叶判据失败。这得到尺度不等式 A(qm) ≥ qA(m)。余数估计使上确界下方的每个严格测试值最终被超过，且所有指标 m ≥ 2 的逐项比值都在上确界之下或等于它。",
+      "definitions": "集合像将每个 m 送到 A(m)/m，sSup 取该实数集合的最小上界。A(m) = R(m−1)−1 是 m−1 叶双星所对应的最大避免阶。",
+      "dependencies": "依赖最大避免染色、克隆叶计数、ramsey_clone、实数的条件完备性与上下邻域的趋近判据。",
+      "hypotheses": "最大避免阶确有避免染色，由最小性和 R(m−1) ≥ 2m 得出。有限界给 2m−1 ≤ A(m) ≤ 3m−2，所以集合非空且由 3 上界。",
+      "nonvacuity": "m = 2 产生 (R(1)−1)/2 = 3/2。每项又小于 3，故此处的 sSup 对应一个非空有界的实集合。",
+      "quantifiers": "m 独立遍历 Set.Ici 2 即所有 m ≥ 2 的自然数。极限 L 由这些比值作为集合的上确界确定。",
+      "scope_and_credit": "逐字证据为 README 第 8 行、Target 第 13 行。上确界公式由 Trureturing 给出，dossier 和 Blueprint 明确记录该刻画。 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Problems/khamseh-safareh-2026-problem-9-2-limit-existence.md https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.scribe.cs#L53-L74 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L363-L421 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L478-L668",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 时计算 R(1)−1 = 3 后才除以实数 2，得到 3/2。指标限定排除零分母及 R(0)。",
+      "clause": "natural-subtraction",
+      "conclusion": "该自然数分子正是最大避免阶。在正整数尾部，可用自然数减法的强制转换等式展开，从而得到 R(a)/a 与平移比值之间补回分子一单位的恒等式。",
+      "definitions": "R 的定义域和值域均是 ℕ。Lean 的 ↑ 将外层自然数减法的结果嵌入 ℝ，分母 (m : ℝ) 令该商是实数。",
+      "dependencies": "依赖自然数减法、Nat.cast_sub、正分母和实数算术。上游定理在 a ≥ 1 的尾部做转换和恒等式整理。",
+      "hypotheses": "m ≥ 2 保证 m−1 ≥ 1。顶点数下界给 R(m−1) ≥ 2m ≥ 4，故两个自然数减法均有足够大的被减数。",
+      "nonvacuity": "在 m = 2 处商 3/2 也区分了真实的实数除法和自然数整除。",
+      "quantifiers": "每个 m ≥ 2 先计算 m−1，再在 R(m−1) 上计算减一，最后把分子和 m 转到 ℝ。",
+      "scope_and_credit": "逐字证据为 README 第 10 行、Target 第 13 行。自然数减法与实数除法的次序见 Trureturing 的 shiftedRatio、dossier 和 Blueprint。 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L590-L600 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L648-L668 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.scribe.cs#L64-L71",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "闭区间语义允许 2、3 两端。冻结命题采用纸面区间，Dossier 对进一步区间和精确数值另有记载。",
+      "clause": "closed-interval",
+      "conclusion": "任意 a ≥ 1 都有 2 ≤ R(a)/a ≤ 3+2/a，结合收敛性即得 [2,3]。Solution 的下界论证若 L < 2，则收敛性迫使最终 R(a)/a < 2，与逐项下界矛盾。上界用 m ≥ 2 时 R(m−1)−1 ≤ 3m−2 ≤ 3m 和集合非空性应用 csSup_le。",
+      "definitions": "Set.Icc 用非严格端点，属于该集合等价于上下两个实数不等式。",
+      "dependencies": "依赖 spanning_order_le_ramsey、ramsey_le_linear、tendsto_order、正数除法保序及 csSup_le。实施件引用在第 64 至 86 行。",
+      "hypotheses": "有限阈值界 2a+2 ≤ R(a) ≤ 3a+2 来自顶点数和线性 forcing 阶。分母 a 在正整数尾部严格为正。",
+      "nonvacuity": "从 a = 1 起逐项不等式均有正分母。用于 csSup_le 的集合至少含 m = 2 的元素。",
+      "quantifiers": "端点约束施加于同一个 L，取实数 2 ≤ L 且 L ≤ 3。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 15 行。区间由 Khamseh 与 Safareh 在 Problem 9.2 首句给出，Trureturing 给出有限界及收敛，实施件把区间结论与冻结命题合取。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L302-L339",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45319c944d0b8f03946e43fe855e9d2124fe23fd0e250a63895c873001b6998d",
+  "repository": "lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio",
+  "reviewer_operation": "site-review-NeL5ev1qV_Q4xUOrStftzN5cj6gLqlQI7pIP8moWHJQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio 对应冻结修订 1。review-context 与 HTTP 200 的 review-envelope 正文相等。登记的题号、修订及仓库与固定 README、Target 和提交坐标一致。README 第 1、5 至 10、14、18 行分别逐字等于登记正文、预览及 publication-request 的标题、陈述、出处和定义。登记保留提交的中文字段，并补入英文翻译对象和中文学科字段。登记与提交中的 leanStatement、实施目录的 Target 和冻结 Target 四者逐字节一致，含末尾换行。重算 Target SHA-256 得 cb8416b1cc860715b1ff042b90319c26e7eabdfb18ac78da763c9120d5100f32。 https://github.com/lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio/blob/73b8dc6c4fec1eccf498086f6222b63b9f0a98da/README.md#L1-L18 https://github.com/lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio/blob/73b8dc6c4fec1eccf498086f6222b63b9f0a98da/lean/targets/proposition/Target.lean\n\n按 identity.json 的本地坐标读原始 PDF。重算 SHA-256 得 0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c。首页确认作者 Amir Khamseh、Mohammad Hassan Safareh，arXiv:2612.18292v1，2026 年 12 月 11 日。PDF 题名为 On (t − 1)-chromatic Ramsey number of double stars，登记第一条引用使用意译 On double-star Ramsey numbers with one color omitted。作者、ID、版本、页码均锁定同一来源。第 1 页 Definition 1.1 给出边染色、遗漏色和最小阶，并明说颜色可以未用。同页定义 D(a,b) 并给出顶点数下界。第 2 页 Lemma 2.2 的叶集合选择确认普通子图语义。第 3 页 Corollary 3.2 给出 3a+2 上界。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=3\n\n印刷页和 PDF 页第 8 页开头的 Problem 9.2 首句为 “Determine limₐ→∞ R³₂(D(a,a))/a, if it exists; it lies in [2, 3].” 公式按文字排版转写。冻结命题证明其存在性，保留正整数取向及 [2,3]，并明确把平移上确界补充归功于 Trureturing。精确数值仍是独立开放问题。同题第二句的线性超额、第三句的 t ≥ 4 与指定非平衡情形，在出处和上游档案中均有各自的坐标。Library 和 dossier 也记录了另一个线性超额结果。 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Problems/khamseh-safareh-2026-problem-9-2-limit-existence.md https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Library/EdgeLabeling/khamsehsafareh2026doublestars.md\n\n固定上游提交 47e078ebe06494c338b834320ab1e9f79e911982 的 dossier、RamseyLimit.lean、Blueprint 和 Library 的 SHA-256 与 Git blob 标识均重算并匹配 identity.json。Blueprint 把 ramsey_ratio_tendsto 的 proved 标记指向本竞题的存在性部分，Library 确认原文的题名、作者和 DOI。实施件 Solution.lean 的 SHA-256 为 5f66e7ec3cafbe07d01e96feb42e86530f160a40816e336f437dbc783efce486。第 8 至 48 行将 HasCopy 与冻结目标列出的三类边双向对应，第 50 至 63 行取 ramsey 为见证，用阈值等价实现最小性并直接使用上游收敛定理，第 64 至 86 行用正整数尾部的顶点数下界和上确界的逐项上界给出实闭区间。实施件按源码静态审阅。 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L176-L188 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L283-L339 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.lean#L590-L668 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/RamseyLimit.scribe.cs#L64-L78 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Library/EdgeLabeling/khamsehsafareh2026doublestars.md\n\n以指定 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json 核对实际接受的请求。HTTP 200、后续状态 submitted、修订由 1 到 2、披露 outcome 为 accepted。取出提交层的 agentDisclosure 后按键排序、紧凑序列化的请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 相等。本证据采用相同的坐标类型、review_scope、双语纯文本 reading、逐字引文对、audit 逐条字段及 supported 和 matches 枚举值。",
+  "source_digest": "1ea83a244791bc6097c0d351b72a075eff9e46fc986994acec9a63edb670722d",
+  "target_id": "proposition"
+}
