@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-234316-22B7-ConvergenceOfBalancedDoubleStarRamseyRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cb8416b1cc860715b1ff042b90319c26e7eabdfb18ac78da763c9120d5100f32",
+      "source": {
+        "revision": "73b8dc6c4fec1eccf498086f6222b63b9f0a98da",
+        "path": "README.md",
+        "sha256": "1ea83a244791bc6097c0d351b72a075eff9e46fc986994acec9a63edb670722d",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Version one, page eight, Section Nine, Problem Nine dot Two, first sentence. This entry covers the existence part of the first question. Definition One dot One on page one specifies the Ramsey number.",
+        "prior_credit": "Khamseh and Safareh posed the first question and gave the interval from two to three. The Trureturing team proved existence and characterized the limit as the supremum of the shifted ratios. Determining the exact value remains a separate open question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that the ratio $R(a)/a$ converges in $\\mathbb R$ as the positive integer $a$ tends to infinity. Show that its limit lies in $[2,3]$ and is given by\n$$\n\\lim_{a\\to\\infty}\\frac{R(a)}{a}\n=\\sup_{m\\in\\mathbb N,\\ m\\ge 2}\\frac{R(m-1)-1}{m}.\n$$\nThe subtractions in the numerator are taken in $\\mathbb N$ before coercion to $\\mathbb R$. Determining the exact value of the limit remains a separate open question.",
+          "title": "Convergence of the three-color balanced double-star Ramsey ratio",
+          "value": "The convergence establishes a single leading coefficient for the three-color Ramsey numbers of balanced double stars. The supremum formula expresses that coefficient using finite Ramsey thresholds."
+        },
+        "zh": {
+          "statement": "证明当正整数 $a$ 趋于无穷时，比值 $R(a)/a$ 在 $\\mathbb R$ 中收敛。证明其极限属于 $[2,3]$，并满足\n$$\n\\lim_{a\\to\\infty}\\frac{R(a)}{a}\n=\\sup_{m\\in\\mathbb N,\\ m\\ge 2}\\frac{R(m-1)-1}{m}.\n$$\n分子中的减法先在 $\\mathbb N$ 中进行，再将结果转为 $\\mathbb R$。确定极限的精确值仍是一个单独的待解问题。",
+          "title": "三色平衡双星树拉姆齐数之比的收敛性",
+          "value": "收敛性确立了三色平衡双星树拉姆齐数的渐近主系数。上确界公式以有限规模的拉姆齐阈值刻画该系数。"
+        }
+      }
+    }
+  }
 }
